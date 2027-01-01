@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://taskfile.dev/schema.json
 
-version: '3'
+version: "3"
 
 includes:
   common: ../tools/common.yml
@@ -38,7 +38,7 @@ tasks:
     sources:
       - ../tools/src/gen_bounds.py
       - ../tools/src/restool.py
-      - '{{ .INDEX_FILE }}'
+      - "{{ .INDEX_FILE }}"
     generates:
       - src/consts/bounds_data.ts
     cmds:
@@ -49,7 +49,7 @@ tasks:
     sources:
       - ../tools/src/gen_engines.py
       - ../tools/src/restool.py
-      - '{{ .INDEX_FILE }}'
+      - "{{ .INDEX_FILE }}"
     generates:
       - src/consts/engines_data.ts
     cmds:
@@ -60,7 +60,7 @@ tasks:
     sources:
       - ../tools/src/gen_fuels.py
       - ../tools/src/restool.py
-      - '{{ .INDEX_FILE }}'
+      - "{{ .INDEX_FILE }}"
     generates:
       - src/consts/fuels_data.ts
     cmds:
@@ -71,7 +71,7 @@ tasks:
     sources:
       - ../tools/src/gen_ships.py
       - ../tools/src/restool.py
-      - '{{ .INDEX_FILE }}'
+      - "{{ .INDEX_FILE }}"
     generates:
       - src/consts/ships_data.ts
     cmds:
@@ -82,7 +82,7 @@ tasks:
     sources:
       - ../tools/src/gen_structures.py
       - ../tools/src/restool.py
-      - '{{ .INDEX_FILE }}'
+      - "{{ .INDEX_FILE }}"
     generates:
       - src/consts/structures_data.ts
     cmds:
@@ -93,7 +93,7 @@ tasks:
     sources:
       - ../tools/src/gen_system_names.py
       - ../tools/src/restool.py
-      - '{{ .INDEX_FILE }}'
+      - "{{ .INDEX_FILE }}"
     generates:
       - src/consts/system_names.json
     cmds:
@@ -104,7 +104,7 @@ tasks:
     sources:
       - ../tools/src/gen_items.py
       - ../tools/src/restool.py
-      - '{{ .INDEX_FILE }}'
+      - "{{ .INDEX_FILE }}"
     generates:
       - src/consts/items_data.ts
     cmds:

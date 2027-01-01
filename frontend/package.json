@@ -6,8 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -p tsconfig.json && vite build",
+    "check": "npx biome ci . && npm run test && npm run typecheck && npm run build",
     "build:analyze": "tsc -p tsconfig.json && ANALYZE=true vite build",
     "lint": "biome check .",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "format": "biome format --write ."
   },
@@ -27,6 +30,7 @@
     "@vitejs/plugin-react": "^6.4.0",
     "rollup-plugin-visualizer": "^7.3.0",
     "typescript": "^7.1",
-    "vite": "^8.4"
+    "vite": "^8.4",
+    "vitest": "^5.1.2"
   }
 }

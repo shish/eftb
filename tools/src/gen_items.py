@@ -35,7 +35,7 @@ class GenItems(restool.ResToolBase):
 
         items: dict[str, dict[str, t.Any]] = {}
 
-        for _typeID, typeData in types.items():
+        for typeData in types.values():
             typeName = typeData["_typeNameID"]
             if typeName in item_names:
                 items[typeName] = {

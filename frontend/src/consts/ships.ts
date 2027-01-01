@@ -4,13 +4,7 @@ import type { FuelType } from "./fuels";
 import _ships from "./ships_data";
 
 export type ShipType =
-  | "Shuttle"
-  | "Corvette"
-  | "Destroyer"
-  | "Frigate"
-  | "Cruiser"
-  | "Combat Battlecruiser"
-  | "Battleship";
+  "Shuttle" | "Corvette" | "Destroyer" | "Frigate" | "Cruiser" | "Combat Battlecruiser" | "Battleship";
 
 export type ShipName = keyof typeof _ships;
 export type Ship = {

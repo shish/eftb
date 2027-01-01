@@ -18,16 +18,6 @@ TABLE.form .pair SELECT:nth-child(2),
 TABLE.form .pair INPUT:nth-child(2) {
   width: 40%;
 }
-TABLE.form TH:first-child {
-  text-align: right;
-  width: 1em;
-  /* disable text wrapping */
-  white-space: nowrap;
-  padding-right: 0.25em;
-}
-TABLE.form TD:nth-child(2) {
-  width: 30em; /* wide enough for the "System -> System (type, dist)" */
-}
 TABLE.form TD {
   vertical-align: top;
 }
@@ -37,4 +27,15 @@ TABLE.jumpSummary TD {
   text-align: right;
   white-space: nowrap;
   padding-right: 0.5em;
+}
+
+TABLE.form TH:first-child {
+  text-align: right;
+  width: 1em;
+  /* disable text wrapping */
+  white-space: nowrap;
+  padding-right: 0.25em;
+}
+TABLE.form TD:nth-child(2) {
+  width: 30em; /* wide enough for the "System -> System (type, dist)" */
 }

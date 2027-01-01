@@ -12,55 +12,30 @@ import { createFileRoute } from '@tanstack/react-router'
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as CalcSettingsRouteImport } from './routes/calc/settings'
-import { Route as CalcPathRouteImport } from './routes/calc/path'
-import { Route as CalcJumpRouteImport } from './routes/calc/jump'
-import { Route as CalcFuelcostRouteImport } from './routes/calc/fuelcost'
-import { Route as CalcFuelRouteImport } from './routes/calc/fuel'
-import { Route as CalcExitRouteImport } from './routes/calc/exit'
-import { Route as CalcDistRouteImport } from './routes/calc/dist'
 import { Route as CalcBasematsRouteImport } from './routes/calc/basemats'
+import { Route as CalcDistRouteImport } from './routes/calc/dist'
+import { Route as CalcExitRouteImport } from './routes/calc/exit'
+import { Route as CalcFuelRouteImport } from './routes/calc/fuel'
+import { Route as CalcFuelcostRouteImport } from './routes/calc/fuelcost'
+import { Route as CalcJumpRouteImport } from './routes/calc/jump'
+import { Route as CalcPathRouteImport } from './routes/calc/path'
+import { Route as CalcSettingsRouteImport } from './routes/calc/settings'
 
 const AboutLazyRouteImport = createFileRoute('/about')()
 
-const AboutLazyRoute = AboutLazyRouteImport.update({
-  id: '/about',
-  path: '/about',
-  getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./routes/about.lazy').then((d) => d.Route))
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CalcSettingsRoute = CalcSettingsRouteImport.update({
-  id: '/calc/settings',
-  path: '/calc/settings',
+const AboutLazyRoute = AboutLazyRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
-} as any)
-const CalcPathRoute = CalcPathRouteImport.update({
-  id: '/calc/path',
-  path: '/calc/path',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CalcJumpRoute = CalcJumpRouteImport.update({
-  id: '/calc/jump',
-  path: '/calc/jump',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CalcFuelcostRoute = CalcFuelcostRouteImport.update({
-  id: '/calc/fuelcost',
-  path: '/calc/fuelcost',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CalcFuelRoute = CalcFuelRouteImport.update({
-  id: '/calc/fuel',
-  path: '/calc/fuel',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CalcExitRoute = CalcExitRouteImport.update({
-  id: '/calc/exit',
-  path: '/calc/exit',
+} as any).lazy(() => import('./routes/about.lazy').then((d) => d.Route))
+const CalcBasematsRoute = CalcBasematsRouteImport.update({
+  id: '/calc/basemats',
+  path: '/calc/basemats',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CalcDistRoute = CalcDistRouteImport.update({
@@ -68,9 +43,34 @@ const CalcDistRoute = CalcDistRouteImport.update({
   path: '/calc/dist',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CalcBasematsRoute = CalcBasematsRouteImport.update({
-  id: '/calc/basemats',
-  path: '/calc/basemats',
+const CalcExitRoute = CalcExitRouteImport.update({
+  id: '/calc/exit',
+  path: '/calc/exit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalcFuelRoute = CalcFuelRouteImport.update({
+  id: '/calc/fuel',
+  path: '/calc/fuel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalcFuelcostRoute = CalcFuelcostRouteImport.update({
+  id: '/calc/fuelcost',
+  path: '/calc/fuelcost',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalcJumpRoute = CalcJumpRouteImport.update({
+  id: '/calc/jump',
+  path: '/calc/jump',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalcPathRoute = CalcPathRouteImport.update({
+  id: '/calc/path',
+  path: '/calc/path',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalcSettingsRoute = CalcSettingsRouteImport.update({
+  id: '/calc/settings',
+  path: '/calc/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -165,13 +165,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutLazyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
@@ -179,46 +172,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/calc/settings': {
-      id: '/calc/settings'
-      path: '/calc/settings'
-      fullPath: '/calc/settings'
-      preLoaderRoute: typeof CalcSettingsRouteImport
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/calc/path': {
-      id: '/calc/path'
-      path: '/calc/path'
-      fullPath: '/calc/path'
-      preLoaderRoute: typeof CalcPathRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/calc/jump': {
-      id: '/calc/jump'
-      path: '/calc/jump'
-      fullPath: '/calc/jump'
-      preLoaderRoute: typeof CalcJumpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/calc/fuelcost': {
-      id: '/calc/fuelcost'
-      path: '/calc/fuelcost'
-      fullPath: '/calc/fuelcost'
-      preLoaderRoute: typeof CalcFuelcostRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/calc/fuel': {
-      id: '/calc/fuel'
-      path: '/calc/fuel'
-      fullPath: '/calc/fuel'
-      preLoaderRoute: typeof CalcFuelRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/calc/exit': {
-      id: '/calc/exit'
-      path: '/calc/exit'
-      fullPath: '/calc/exit'
-      preLoaderRoute: typeof CalcExitRouteImport
+    '/calc/basemats': {
+      id: '/calc/basemats'
+      path: '/calc/basemats'
+      fullPath: '/calc/basemats'
+      preLoaderRoute: typeof CalcBasematsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/calc/dist': {
@@ -228,11 +193,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CalcDistRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/calc/basemats': {
-      id: '/calc/basemats'
-      path: '/calc/basemats'
-      fullPath: '/calc/basemats'
-      preLoaderRoute: typeof CalcBasematsRouteImport
+    '/calc/exit': {
+      id: '/calc/exit'
+      path: '/calc/exit'
+      fullPath: '/calc/exit'
+      preLoaderRoute: typeof CalcExitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calc/fuel': {
+      id: '/calc/fuel'
+      path: '/calc/fuel'
+      fullPath: '/calc/fuel'
+      preLoaderRoute: typeof CalcFuelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calc/fuelcost': {
+      id: '/calc/fuelcost'
+      path: '/calc/fuelcost'
+      fullPath: '/calc/fuelcost'
+      preLoaderRoute: typeof CalcFuelcostRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calc/jump': {
+      id: '/calc/jump'
+      path: '/calc/jump'
+      fullPath: '/calc/jump'
+      preLoaderRoute: typeof CalcJumpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calc/path': {
+      id: '/calc/path'
+      path: '/calc/path'
+      fullPath: '/calc/path'
+      preLoaderRoute: typeof CalcPathRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calc/settings': {
+      id: '/calc/settings'
+      path: '/calc/settings'
+      fullPath: '/calc/settings'
+      preLoaderRoute: typeof CalcSettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
