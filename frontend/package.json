@@ -12,21 +12,21 @@
     "format": "biome format --write ."
   },
   "dependencies": {
-    "@tanstack/react-router": "^1.170.46",
-    "@tanstack/react-router-devtools": "^1.167.4",
-    "@tanstack/router-plugin": "^1.169.0",
+    "@tanstack/react-router": "^1.172.1",
+    "@tanstack/react-router-devtools": "^1.167.7",
+    "@tanstack/router-plugin": "^1.170.3",
     "react": "^19",
     "react-dom": "^19",
     "usehooks-ts": "^3.1.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
-    "@types/node": "^26.6.11",
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "^26.6.12",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@vitejs/plugin-react": "^6.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
     "rollup-plugin-visualizer": "^7.3.0",
-    "typescript": "^7.0",
+    "typescript": "^7.1",
     "vite": "^8.4"
   }
 }
