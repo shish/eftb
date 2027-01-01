@@ -5,6 +5,7 @@
 
 import abc
 import argparse
+import contextlib
 import csv
 import importlib
 import json
@@ -13,11 +14,10 @@ import os.path
 import pickle
 import platform
 import sys
+import time
 import typing as t
 from pathlib import Path
 from typing import overload
-import time
-import contextlib
 
 log = logging.getLogger(__name__)
 
@@ -80,10 +80,10 @@ class ResToolBase:
     def tool_main(self, args: argparse.Namespace) -> None: ...
 
     @property
-    def resources(self) -> t.Dict[str, Path]:
+    def resources(self) -> dict[str, Path]:
         if self._resources is None:
             with log_timing("resources()"):
-                indexFiles: t.List[Path] = []
+                indexFiles: list[Path] = []
 
                 metaIndex = self._read_index_file(self.root / "index_stillness.txt")
                 for fn, path in metaIndex.items():
@@ -105,11 +105,11 @@ class ResToolBase:
                 self._strings = {messageID: messages[0] for messageID, messages in strings.items()}
         return self._strings
 
-    def _read_index_file(self, index_path: Path) -> t.Dict[str, Path]:
+    def _read_index_file(self, index_path: Path) -> dict[str, Path]:
         """
         Reads a CSV index file and returns a dictionary mapping resource names to their paths.
         """
-        resources: t.Dict[str, Path] = {}
+        resources: dict[str, Path] = {}
         if index_path.is_file():
             with index_path.open("r", newline="") as csvfile:
                 reader = csv.reader(csvfile, delimiter=",", quotechar='"')
@@ -186,7 +186,7 @@ class ResToolBase:
             return [self.decode_cfsd(v) for v in data]
 
         if data_type.__module__.endswith("Loader"):
-            result: dict[str, t.Any] = dict()
+            result: dict[str, t.Any] = {}
             for x in dir(data):
                 if x.startswith("__"):
                     continue
@@ -263,19 +263,19 @@ class ResTool(ResToolBase):
         decoded = 0
         decode_failures = 0
 
-        for resource_name, _resource_path in self.resources.items():
+        for resource_name in self.resources:
             output_path = target_dir / self._resource_to_relpath(resource_name)
             output_path.parent.mkdir(parents=True, exist_ok=True)
             output_path.write_bytes(self.extract_resource(resource_name, decode=False))
             total += 1
 
-            if decode and (resource_name.endswith(".pickle") or resource_name.endswith(".fsdbinary")):
+            if decode and (resource_name.endswith((".pickle", ".fsdbinary"))):
                 try:
                     decoded_struct = self.extract_resource(resource_name, decode=True)
                     json_output_path = output_path.with_suffix(".json")
                     json_output_path.write_text(json.dumps(decoded_struct, indent=2) + "\n", encoding="utf-8")
                     decoded += 1
-                except Exception as ex:
+                except Exception as ex:  # noqa
                     decode_failures += 1
                     log.warning("Failed to decode %s: %s", resource_name, ex)
 
@@ -311,7 +311,7 @@ class ResTool(ResToolBase):
 
     def tool_main(self, args: argparse.Namespace) -> None:
         if args.cmd == "list":
-            for file in self.resources.keys():
+            for file in self.resources:
                 print(file)
 
         if args.cmd == "extract":

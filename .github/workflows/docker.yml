@@ -7,15 +7,34 @@ on:
   pull_request:
 
 jobs:
+  test-tools:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv run pytest
+        working-directory: tools
+
   build:
     runs-on: ubuntu-26.04
     steps:
+      - uses: actions/checkout@v7
       - uses: docker/login-action@v4
         if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         with:
           username: ${{ vars.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
       - uses: docker/setup-buildx-action@v4
+      - name: Test backend
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          target: test-backend
+      - name: Test frontend
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          target: test-frontend
       - uses: docker/build-push-action@v7
         with:
           push: ${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}

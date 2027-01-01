@@ -20,7 +20,7 @@ class GenStructures(restool.ResToolBase):
 
         structures = {}
         space_components: dict[int, dict[str, t.Any]] = self.extract_resource(RES_SPACE_COMPONENTS, decode=True)
-        for _typeID, componentData in space_components.items():
+        for componentData in space_components.values():
             assemblyConstruction = componentData.get("assemblyConstruction", None)
             if assemblyConstruction is None:
                 continue
