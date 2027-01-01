@@ -29,10 +29,15 @@ dev = [
     "ty",
     "types-tqdm>=4.67.3.20260518",
     "pytest>=9.0.3",
+    "pytest-ruff",
+    "pytest-ty",
 ]
 
 [tool.mypy]
 mypy_path = ["src"]
+
+[tool.pytest.ini_options]
+addopts = ["--ty", "--ruff", "--ruff-format"]
 
 [tool.ruff]
 target-version = "py312"
